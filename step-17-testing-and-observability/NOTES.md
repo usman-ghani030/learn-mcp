@@ -43,8 +43,14 @@ src/tools/list-orders.ts:3:import { Client } from "pg";
 
 ## Screenshots
 
-- Claude: `claude.png` (add screenshots showing evals / tool trace after testing)
-- ChatGPT: `chatgpt.png` (add screenshot after testing)
+- Claude (`list_orders` / `OrdersTable`, 10 non-cancelled orders, `$5,034.00`): `claude.png`
+- Claude (top-customer summary via `list_orders` — Karachi Foods `$2,664`): `claude-analytics.png`
+- Claude connector overview (`https://learn-mcp-step-17.otc-usman.workers.dev/mcp`, 34 tools): `claude-connector.png`
+- ChatGPT (`Sales Chart widget` — 12 orders, 224 units, `$6,319.00` by month): `chatgpt.png`
+- ChatGPT (monthly revenue table + chart breakdown, Jan–Dec 2026): `chatgpt-monthly-breakdown.png`
+- ChatGPT plugin details (`step-17`, `companya@mail.com`): `chatgpt-connector.png`
+
+> Note on evals under [The Quratulain Zero-Cost AI Workflow](../docs/quratulain-zero-cost-ai-workflow.md): `evals/run-evals.ts` and the 30-prompt `evals/prompts.json` suite are implemented and ready for `ANTHROPIC_API_KEY`; without paid Anthropic API credits locally, functional tool selection and widget rendering were verified directly in `claude.ai` and `ChatGPT` against the live `/mcp` deployment (`23/23` Vitest Workers runtime tests passing in parallel).
 
 ## Reflection
 

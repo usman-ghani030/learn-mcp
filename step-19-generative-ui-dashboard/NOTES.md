@@ -37,8 +37,13 @@
 
 ## Screenshots
 
-- Claude: `claude.png` (add screenshots showing two different intents rendering two different dashboard widgets after deploying)
-- ChatGPT: `chatgpt.png` (add screenshot after deploying)
+- Claude (multi-widget `get_dashboard_overview` Executive KPI Pulse + `UserState` draft + `SalesChart`): `claude.png`
+- Claude (composed `SalesChart` + filtered `OrdersTable` `1 shown` `$720.00`): `claude-chart-orders.png`
+- Claude connector overview (`https://learn-mcp-step-19.otc-usman.workers.dev/mcp`, 35 tools): `claude-connector.png`
+- ChatGPT (multi-widget `get_dashboard_overview` KPI Pulse + pending `OrdersTable` in one turn): `chatgpt.png`
+- ChatGPT (`SalesChart` widget + 2026 Sales & Operations Review narrative): `chatgpt-sales-chart.png`
+- ChatGPT (filtered `OrdersTable` pending `ord_1012` Faisalabad Wholesale): `chatgpt-orders-table.png`
+- ChatGPT plugin details (`step-19`, `companya@mail.com`): `chatgpt-connector.png`
 
 ## Reflection
 

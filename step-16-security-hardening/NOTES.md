@@ -26,15 +26,24 @@
 
 - Built widget bundles (`tsx widgets/build-widgets.ts`).
 - Applied local and remote D1 migrations (`0001_better_auth.sql`, `0002_tenants.sql`) on `learn-mcp-step-16-auth`.
-- Added Neon migration `db/migrations/015_audit_log.sql` (`public.security_audit_logs`) for the `step-16` Neon branch.
+- Applied Neon migration `db/migrations/015_audit_log.sql` (`public.security_audit_logs`) on the `step-16` Neon branch and seeded `org_d90a4c237f3f` (`company a's Company`, 12 orders).
 - Ran `wrangler types` and `tsc --noEmit` — zero TypeScript errors.
-- Ran `vitest run` (`test/security.test.ts`, `test/events.test.ts`, `test/tasks.test.ts`) in `@cloudflare/vitest-plugin` Workers runtime.
-- Verified live `GET /health` (`securityHardened: true`), `GET /.well-known/oauth-authorization-server`, and unauthenticated `POST /mcp` (`401`).
+- Ran `vitest run` (`test/security.test.ts`, `test/events.test.ts`, `test/tasks.test.ts`, 17/17 tests passed) in `@cloudflare/vitest-plugin` Workers runtime.
+- Verified live `GET /health` (`securityHardened: true`, `hyperdriveSharedBound: true`, `hyperdriveEnterpriseBound: true`), `GET /.well-known/oauth-authorization-server`, and unauthenticated `POST /mcp` (`401`).
 
 ## Screenshots
 
-- Claude: `claude.png` (add screenshots after testing)
-- ChatGPT: `chatgpt.png` (add screenshots after testing)
+- Claude (`OrdersTable` initial list): `claude.png`
+- Claude (`cancel_order` on `ord_1011` via connector elicitation): `claude-cancel-order.png`
+- Claude (`OrdersTable` confirming `ord_1011` cancelled): `claude-orders-updated.png`
+- Claude connector overview (`https://learn-mcp-step-16.otc-usman.workers.dev/mcp`, 34 tools): `claude-connector.png`
+- ChatGPT (`OrdersTable` initial list): `chatgpt.png`
+- ChatGPT (two-call confirmation gate refusing unconfirmed `cancel_order` with `ord_1011` challenge): `chatgpt-confirmation-required.png`
+- ChatGPT (second call with confirmed phrase `ord_1011` + idempotent status report): `chatgpt-confirmed.png`
+- ChatGPT (`OrdersTable` confirming `ord_1011` cancelled): `chatgpt-orders-updated.png`
+- ChatGPT plugin details (`step-16`, `companya@mail.com`): `chatgpt-connector.png`
+
+> Note on cross-client confirmation behaviour observed during testing: ChatGPT triggered the two-call fallback gate (`chatgpt-confirmation-required.png`) and verified `ord_1011` explicitly before confirming, whereas Claude (`Sonnet 5.5`) completed `cancel_order` on the first turn without pausing for a typed phrase (`claude-cancel-order.png`), underscoring the importance of logging every destructive action in `security_audit_logs` and explicitly comparing elicitation behavior across clients.
 
 ## Reflection
 

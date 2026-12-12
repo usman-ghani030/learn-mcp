@@ -36,8 +36,12 @@
 
 ## Screenshots
 
-- Claude: `claude.png` (add screenshots after running `CROSS-CLIENT-TEST-PLAN.md`)
-- ChatGPT: `chatgpt.png` (add screenshot after running `CROSS-CLIENT-TEST-PLAN.md`)
+- Claude (`OrdersTable` showing 10 orders, `$5,034.00`): `claude.png`
+- Claude (`Sales Chart` showing `12 ORDERS`, `224 UNITS SOLD`, `$6,319.00` monthly breakdown): `claude-sales-chart.png`
+- Claude connector overview (`https://learn-mcp-step-18.otc-usman.workers.dev/mcp`, 34 tools): `claude-connector.png`
+- ChatGPT (`TaskStatus` widget showing `Sales Report Task · 2026 (12 mo)`, `rpt_da7b277f491d`, `100%` completed): `chatgpt.png`
+- ChatGPT (initial `TaskStatus` queued state `10%`, `Working` before completion): `chatgpt-task-details.png`
+- ChatGPT plugin details (`step-18`, `companya@mail.com`): `chatgpt-connector.png`
 
 ## Reflection
 

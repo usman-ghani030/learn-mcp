@@ -33,8 +33,13 @@
 
 ## Screenshots
 
-- Claude: `claude.png` (add screenshots showing usage limit / `get_my_plan` after test-mode upgrade)
-- ChatGPT: `chatgpt.png` (add screenshot after testing)
+- Claude (`get_my_plan` Plan & Monthly Usage widget on Free Starter `0 / 100` with Stripe upgrade actions): `claude.png`
+- Claude (`request_plan_upgrade` returning external Stripe Checkout session link outside chat): `claude-upgrade-link.png`
+- Claude connector overview (`https://learn-mcp-step-20.otc-usman.workers.dev/mcp`, 37 tools): `claude-connector.png`
+- ChatGPT (`get_my_plan` Plan & Monthly Usage widget): `chatgpt.png`
+- ChatGPT (multi-widget `get_dashboard_overview` + `get_my_plan` showing usage meter increment to `1 / 100`): `chatgpt-quota-increment.png`
+- ChatGPT (KPI overview & updated subscription usage summary): `chatgpt-kpi-usage-summary.png`
+- ChatGPT plugin details (`step-20`, `companya@mail.com`): `chatgpt-connector.png`
 
 ## Reflection
 
