@@ -1,0 +1,22 @@
+[
+  { "id": "D01", "intent": "executive_kpi_overview", "prompt": "How did we do last quarter overall?", "expectedTool": "get_dashboard_overview", "expectedWidget": "kpi-card" },
+  { "id": "D02", "intent": "workspace_pulse_mixed", "prompt": "Show pending imports and my active draft order together.", "expectedTool": "get_dashboard_overview", "expectedWidget": "kpi-card" },
+  { "id": "D03", "intent": "executive_summary_year", "prompt": "Give me our 2026 executive sales summary with top customer and pending count.", "expectedTool": "get_dashboard_overview", "expectedWidget": "kpi-card" },
+  { "id": "D04", "intent": "report_and_import_status", "prompt": "Check our background CSV import jobs and sales report status at a glance.", "expectedTool": "get_dashboard_overview", "expectedWidget": "kpi-card" },
+  { "id": "D05", "intent": "monthly_revenue_chart", "prompt": "Plot monthly revenue for 2026 in a visual bar chart.", "expectedTool": "get_sales_summary", "expectedWidget": "sales-chart" },
+  { "id": "D06", "intent": "revenue_by_product_chart", "prompt": "Chart revenue breakdown by product across our catalog.", "expectedTool": "get_sales_summary", "expectedWidget": "sales-chart" },
+  { "id": "D07", "intent": "revenue_by_customer_chart", "prompt": "Visualize sales revenue grouped by customer.", "expectedTool": "get_sales_summary", "expectedWidget": "sales-chart" },
+  { "id": "D08", "intent": "recent_orders_table", "prompt": "Show our most recent orders in an interactive table.", "expectedTool": "list_orders", "expectedWidget": "orders-table" },
+  { "id": "D09", "intent": "pending_orders_table", "prompt": "Filter the orders table to only pending orders needing fulfillment.", "expectedTool": "list_orders", "expectedWidget": "orders-table" },
+  { "id": "D10", "intent": "delivered_orders_slice", "prompt": "List delivered orders since 2026-06-01.", "expectedTool": "list_orders", "expectedWidget": "orders-table" },
+  { "id": "D11", "intent": "new_order_entry_form", "prompt": "I want to place a new customer order — open the order form.", "expectedTool": "open_order_form", "expectedWidget": "order-form" },
+  { "id": "D12", "intent": "browse_order_form_catalog", "prompt": "Show the order entry widget with our active customers and products.", "expectedTool": "open_order_form", "expectedWidget": "order-form" },
+  { "id": "D13", "intent": "start_annual_report_task", "prompt": "Generate our 2026 annual sales report and track progress.", "expectedTool": "generate_sales_report", "expectedWidget": "task-status" },
+  { "id": "D14", "intent": "check_report_progress", "prompt": "Show live status and progress for my sales report run.", "expectedTool": "get_report_status", "expectedWidget": "task-status" },
+  { "id": "D15", "intent": "customer_no_orders_sql", "prompt": "Which customers on record have placed zero orders?", "expectedTool": "answer_business_question", "expectedWidget": null },
+  { "id": "D16", "intent": "top_products_sql", "prompt": "Rank our best-selling products by revenue and units sold.", "expectedTool": "answer_business_question", "expectedWidget": null },
+  { "id": "D17", "intent": "policy_return_search", "prompt": "What is our unopened return deadline? Cite exact document ID and line.", "expectedTool": "search_sales_policy", "expectedWidget": null },
+  { "id": "D18", "intent": "product_semantic_search", "prompt": "Find cold-chain insulated shipping items in our catalog.", "expectedTool": "find_products", "expectedWidget": null },
+  { "id": "D19", "intent": "cancel_order_guarded", "prompt": "Cancel order ord_1012.", "expectedTool": "cancel_order", "expectedWidget": null },
+  { "id": "D20", "intent": "company_workspace_settings", "prompt": "Check our company defaults, currency, and workspace settings.", "expectedTool": "get_company_settings", "expectedWidget": null }
+]
