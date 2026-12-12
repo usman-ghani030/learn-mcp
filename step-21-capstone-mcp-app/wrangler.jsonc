@@ -1,0 +1,195 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "learn-mcp-step-21",
+	"main": "src/index.ts",
+	"compatibility_date": "2026-12-12",
+	"observability": {
+		"enabled": true,
+		"head_sampling_rate": 1,
+		"logs": {
+			"enabled": true,
+			"invocation_logs": true
+		},
+		"traces": {
+			"enabled": true,
+			"head_sampling_rate": 1
+		}
+	},
+	"alias": {
+		"zod/v4": "zod"
+	},
+	"ai": {
+		"binding": "AI"
+	},
+	"vars": {
+		"ENV_NAME": "dev",
+		"BETTER_AUTH_URL": "https://learn-mcp-step-21.otc-usman.workers.dev",
+		"POLICY_SIMILARITY_THRESHOLD": "0.52"
+	},
+	"d1_databases": [
+		{
+			"binding": "AUTH_DB",
+			"database_name": "learn-mcp-step-21-auth",
+			"database_id": "59edfdc3-e0bf-41f7-95b3-9fc00adb7c4e",
+			"migrations_dir": "migrations"
+		}
+	],
+	"kv_namespaces": [
+		{
+			"binding": "TENANT_SETTINGS",
+			"id": "029d205976af41f792d723b8eac077e9"
+		}
+	],
+	"durable_objects": {
+		"bindings": [
+			{
+				"name": "USER_STATE",
+				"class_name": "UserState"
+			}
+		]
+	},
+	"migrations": [
+		{
+			"tag": "v1",
+			"new_sqlite_classes": [
+				"UserState"
+			]
+		}
+	],
+	"queues": {
+		"producers": [
+			{
+				"binding": "STOCK_IMPORTS_QUEUE",
+				"queue": "learn-mcp-step-21-stock-imports"
+			}
+		],
+		"consumers": [
+			{
+				"queue": "learn-mcp-step-21-stock-imports",
+				"max_batch_size": 10,
+				"max_batch_timeout": 5,
+				"max_retries": 3,
+				"dead_letter_queue": "learn-mcp-step-21-stock-imports-dlq",
+				"retry_delay": 10
+			},
+			{
+				"queue": "learn-mcp-step-21-stock-imports-dlq",
+				"max_batch_size": 10,
+				"max_batch_timeout": 5
+			}
+		]
+	},
+	"workflows": [
+		{
+			"name": "generate-valuation-step-21",
+			"binding": "VALUATION_WORKFLOW",
+			"class_name": "StockValuationWorkflow"
+		}
+	],
+	"hyperdrive": [
+		{
+			"binding": "HYPERDRIVE_SHARED",
+			"id": "83636846848a4e2298b4f04d1c9f641b"
+		},
+		{
+			"binding": "HYPERDRIVE_ENTERPRISE",
+			"id": "20c60223e51241dabad67b260e87be43"
+		}
+	],
+	"env": {
+		"staging": {
+			"name": "learn-mcp-step-21-staging",
+			"observability": {
+				"enabled": true,
+				"head_sampling_rate": 1,
+				"logs": { "enabled": true, "invocation_logs": true },
+				"traces": { "enabled": true, "head_sampling_rate": 1 }
+			},
+			"ai": { "binding": "AI" },
+			"vars": {
+				"ENV_NAME": "staging",
+				"BETTER_AUTH_URL": "https://learn-mcp-step-21-staging.otc-usman.workers.dev",
+				"POLICY_SIMILARITY_THRESHOLD": "0.52"
+			},
+			"d1_databases": [
+				{
+					"binding": "AUTH_DB",
+					"database_name": "learn-mcp-step-21-staging-auth",
+					"database_id": "REPLACE_WITH_STAGING_D1_ID",
+					"migrations_dir": "migrations"
+				}
+			],
+			"kv_namespaces": [
+				{ "binding": "TENANT_SETTINGS", "id": "REPLACE_WITH_STAGING_KV_ID" }
+			],
+			"durable_objects": {
+				"bindings": [
+					{ "name": "USER_STATE", "class_name": "UserState" }
+				]
+			},
+			"queues": {
+				"producers": [
+					{ "binding": "STOCK_IMPORTS_QUEUE", "queue": "learn-mcp-step-21-staging-stock-imports" }
+				],
+				"consumers": [
+					{ "queue": "learn-mcp-step-21-staging-stock-imports", "max_batch_size": 10, "max_batch_timeout": 5, "max_retries": 3, "dead_letter_queue": "learn-mcp-step-21-staging-stock-imports-dlq", "retry_delay": 10 },
+					{ "queue": "learn-mcp-step-21-staging-stock-imports-dlq", "max_batch_size": 10, "max_batch_timeout": 5 }
+				]
+			},
+			"workflows": [
+				{ "name": "generate-valuation-step-21-staging", "binding": "VALUATION_WORKFLOW", "class_name": "StockValuationWorkflow" }
+			],
+			"hyperdrive": [
+				{ "binding": "HYPERDRIVE_SHARED", "id": "REPLACE_WITH_STAGING_HYPERDRIVE_SHARED_ID" },
+				{ "binding": "HYPERDRIVE_ENTERPRISE", "id": "REPLACE_WITH_STAGING_HYPERDRIVE_ENTERPRISE_ID" }
+			]
+		},
+		"production": {
+			"name": "learn-mcp-step-21-prod",
+			"observability": {
+				"enabled": true,
+				"head_sampling_rate": 1,
+				"logs": { "enabled": true, "invocation_logs": true },
+				"traces": { "enabled": true, "head_sampling_rate": 1 }
+			},
+			"ai": { "binding": "AI" },
+			"vars": {
+				"ENV_NAME": "production",
+				"BETTER_AUTH_URL": "https://learn-mcp-step-21-prod.otc-usman.workers.dev",
+				"POLICY_SIMILARITY_THRESHOLD": "0.52"
+			},
+			"d1_databases": [
+				{
+					"binding": "AUTH_DB",
+					"database_name": "learn-mcp-step-21-prod-auth",
+					"database_id": "REPLACE_WITH_PRODUCTION_D1_ID",
+					"migrations_dir": "migrations"
+				}
+			],
+			"kv_namespaces": [
+				{ "binding": "TENANT_SETTINGS", "id": "REPLACE_WITH_PRODUCTION_KV_ID" }
+			],
+			"durable_objects": {
+				"bindings": [
+					{ "name": "USER_STATE", "class_name": "UserState" }
+				]
+			},
+			"queues": {
+				"producers": [
+					{ "binding": "STOCK_IMPORTS_QUEUE", "queue": "learn-mcp-step-21-prod-stock-imports" }
+				],
+				"consumers": [
+					{ "queue": "learn-mcp-step-21-prod-stock-imports", "max_batch_size": 10, "max_batch_timeout": 5, "max_retries": 3, "dead_letter_queue": "learn-mcp-step-21-prod-stock-imports-dlq", "retry_delay": 10 },
+					{ "queue": "learn-mcp-step-21-prod-stock-imports-dlq", "max_batch_size": 10, "max_batch_timeout": 5 }
+				]
+			},
+			"workflows": [
+				{ "name": "generate-valuation-step-21-prod", "binding": "VALUATION_WORKFLOW", "class_name": "StockValuationWorkflow" }
+			],
+			"hyperdrive": [
+				{ "binding": "HYPERDRIVE_SHARED", "id": "REPLACE_WITH_PRODUCTION_HYPERDRIVE_SHARED_ID" },
+				{ "binding": "HYPERDRIVE_ENTERPRISE", "id": "REPLACE_WITH_PRODUCTION_HYPERDRIVE_ENTERPRISE_ID" }
+			]
+		}
+	}
+}

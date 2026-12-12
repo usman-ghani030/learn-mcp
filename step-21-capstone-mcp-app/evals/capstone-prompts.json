@@ -1,0 +1,177 @@
+[
+  {
+    "id": "C01",
+    "category": "executive_pulse",
+    "prompt": "Give me our warehouse pulse: inventory valuation, low-stock count, open POs, and active draft.",
+    "expectedTool": "get_inventory_dashboard",
+    "expectedWidget": "ui://stockroom-inv/kpi-dashboard.html"
+  },
+  {
+    "id": "C02",
+    "category": "executive_pulse",
+    "prompt": "How much inventory value do we currently hold across all active SKUs?",
+    "expectedTool": "get_inventory_dashboard",
+    "expectedWidget": "ui://stockroom-inv/kpi-dashboard.html"
+  },
+  {
+    "id": "C03",
+    "category": "stock_triage",
+    "prompt": "Show me all SKUs that are currently at or below their reorder point.",
+    "expectedTool": "list_stock",
+    "expectedWidget": "ui://stockroom-inv/stock-table.html"
+  },
+  {
+    "id": "C04",
+    "category": "stock_triage",
+    "prompt": "List our full stock table for Cold Chain items.",
+    "expectedTool": "list_stock",
+    "expectedWidget": "ui://stockroom-inv/stock-table.html"
+  },
+  {
+    "id": "C05",
+    "category": "stock_triage",
+    "prompt": "Check stock level for SKU SKU-ICE-200.",
+    "expectedTool": "list_stock",
+    "expectedWidget": "ui://stockroom-inv/stock-table.html"
+  },
+  {
+    "id": "C06",
+    "category": "suppliers_kv",
+    "prompt": "Which approved suppliers do we work with and what are their lead times?",
+    "expectedTool": "list_suppliers",
+    "expectedWidget": null
+  },
+  {
+    "id": "C07",
+    "category": "reorder_ui",
+    "prompt": "Open the supplier reorder purchase order form so I can order replacements.",
+    "expectedTool": "open_reorder_form",
+    "expectedWidget": "ui://stockroom-inv/reorder-form.html"
+  },
+  {
+    "id": "C08",
+    "category": "po_cards",
+    "prompt": "Show all pending approval and open purchase orders.",
+    "expectedTool": "list_purchase_orders",
+    "expectedWidget": "ui://stockroom-inv/po-card.html"
+  },
+  {
+    "id": "C09",
+    "category": "po_lifecycle",
+    "prompt": "Create a purchase order from supplier sup_polar for 20 units of SKU-BOX-50.",
+    "expectedTool": "create_purchase_order",
+    "expectedWidget": null
+  },
+  {
+    "id": "C10",
+    "category": "po_lifecycle",
+    "prompt": "Approve pending purchase order po_alpha_01.",
+    "expectedTool": "approve_purchase_order",
+    "expectedWidget": null
+  },
+  {
+    "id": "C11",
+    "category": "po_lifecycle",
+    "prompt": "Mark purchase order po_alpha_02 as received at the loading dock.",
+    "expectedTool": "receive_purchase_order",
+    "expectedWidget": null
+  },
+  {
+    "id": "C12",
+    "category": "po_lifecycle",
+    "prompt": "Cancel purchase order po_alpha_02 permanently.",
+    "expectedTool": "cancel_purchase_order",
+    "expectedWidget": null
+  },
+  {
+    "id": "C13",
+    "category": "do_draft",
+    "prompt": "Add 30 units of SKU-ICE-200 to my purchase order draft.",
+    "expectedTool": "add_to_po_draft",
+    "expectedWidget": null
+  },
+  {
+    "id": "C14",
+    "category": "do_draft",
+    "prompt": "Show what lines are saved in my current PO draft.",
+    "expectedTool": "view_po_draft",
+    "expectedWidget": null
+  },
+  {
+    "id": "C15",
+    "category": "do_draft",
+    "prompt": "Submit my saved PO draft now to supplier sup_polar.",
+    "expectedTool": "submit_po_draft",
+    "expectedWidget": null
+  },
+  {
+    "id": "C16",
+    "category": "stock_movement",
+    "prompt": "Record receipt of 15 units for SKU-TAPE-10 from today's pallet.",
+    "expectedTool": "record_stock_movement",
+    "expectedWidget": null
+  },
+  {
+    "id": "C17",
+    "category": "stock_movement_confirm",
+    "prompt": "Write off 12 damaged units of SKU-ICE-200 as an adjustment.",
+    "expectedTool": "record_stock_movement",
+    "expectedWidget": null
+  },
+  {
+    "id": "C18",
+    "category": "rag_policy",
+    "prompt": "What are our supplier rush fee and MOQ terms for refrigerated shipments?",
+    "expectedTool": "search_supplier_terms",
+    "expectedWidget": null
+  },
+  {
+    "id": "C19",
+    "category": "rag_abstain",
+    "prompt": "What does our policy say about cryptocurrency payroll bonuses for forklift drivers?",
+    "expectedTool": "search_supplier_terms",
+    "expectedWidget": null
+  },
+  {
+    "id": "C20",
+    "category": "semantic_catalog",
+    "prompt": "Find storage containers suitable for minus 20 freezer transit.",
+    "expectedTool": "find_inventory_items",
+    "expectedWidget": null
+  },
+  {
+    "id": "C21",
+    "category": "skills_fallback",
+    "prompt": "Fetch our company reorder playbook and weekly reorder approval rules.",
+    "expectedTool": "get_reorder_playbook",
+    "expectedWidget": null
+  },
+  {
+    "id": "C22",
+    "category": "queues",
+    "prompt": "Queue a bulk cycle-count stock import for SKU-ICE-200 (+4) and SKU-BOX-50 (-1).",
+    "expectedTool": "bulk_import_stock",
+    "expectedWidget": null
+  },
+  {
+    "id": "C23",
+    "category": "workflows",
+    "prompt": "Start our month-end warehouse stock valuation Workflow report.",
+    "expectedTool": "start_valuation_report",
+    "expectedWidget": null
+  },
+  {
+    "id": "C24",
+    "category": "security_rbac",
+    "prompt": "Show our company's recent security audit log entries.",
+    "expectedTool": "list_security_audit_logs",
+    "expectedWidget": null
+  },
+  {
+    "id": "C25",
+    "category": "tenancy_schema",
+    "prompt": "Which Stockroom warehouse companies am I a member of right now?",
+    "expectedTool": "list_my_companies",
+    "expectedWidget": null
+  }
+]

@@ -1,0 +1,52 @@
+{
+  "name": "learn-mcp-step-21",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:widgets": "tsx widgets/build-widgets.ts",
+    "dev": "npm run build:widgets && wrangler dev",
+    "deploy": "npm run build:widgets && wrangler deploy",
+    "deploy:staging": "npm run build:widgets && wrangler deploy --env staging",
+    "deploy:production": "npm run build:widgets && wrangler deploy --env production",
+    "versions": "wrangler versions list",
+    "rollback": "wrangler rollback",
+    "rollback:staging": "wrangler rollback --env staging",
+    "rollback:production": "wrangler rollback --env production",
+    "typecheck": "npm run build:widgets && wrangler types && tsc",
+    "test": "npm run build:widgets && vitest run",
+    "eval:capstone": "tsx evals/capstone-eval.ts",
+    "arch:check": "bash scripts/check-architecture.sh",
+    "check": "npm run typecheck && npm run arch:check && npm run test",
+    "db:migrate": "tsx db/migrate.ts",
+    "db:seed": "tsx db/seed-inventory.ts",
+    "db:embed": "tsx db/embed-inventory.ts"
+  },
+  "dependencies": {
+    "@better-auth/cimd": "1.7.30",
+    "@better-auth/mcp": "1.7.30",
+    "@modelcontextprotocol/ext-apps": "2.0.4",
+    "@modelcontextprotocol/server": "2.4.0",
+    "agents": "0.35.1",
+    "better-auth": "1.7.30",
+    "pg": "8.23.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "1.11.0",
+    "@types/node": "26.6.11",
+    "@types/pg": "8.23.1",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "auth": "1.7.30",
+    "tsx": "4.23.15",
+    "typescript": "7.0.2",
+    "vite": "8.4.2",
+    "vite-plugin-singlefile": "2.3.4",
+    "vitest": "5.1.2",
+    "wrangler": "4.172.0"
+  }
+}
