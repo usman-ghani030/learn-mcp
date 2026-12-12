@@ -1,0 +1,77 @@
+{
+  "threshold": 0.55,
+  "questions": [
+    {
+      "id": "std_discount_new_customer",
+      "companyProfile": "standard",
+      "query": "Can I give a 15% discount to a new customer?",
+      "expected": { "documentId": "discounts.md", "line": 2 }
+    },
+    {
+      "id": "std_discount_hospital",
+      "companyProfile": "standard",
+      "query": "What rebate does a hospital or school buyer receive?",
+      "expected": { "documentId": "discounts.md", "line": 3 }
+    },
+    {
+      "id": "std_returns_opened",
+      "companyProfile": "standard",
+      "query": "What is our returns rule for opened items?",
+      "expected": { "documentId": "returns.md", "line": 2 }
+    },
+    {
+      "id": "std_returns_unopened",
+      "companyProfile": "standard",
+      "query": "How many days does a customer have to return unopened sealed goods?",
+      "expected": { "documentId": "returns.md", "line": 1 }
+    },
+    {
+      "id": "std_credit_net30",
+      "companyProfile": "standard",
+      "query": "When does a buyer qualify for Net-30 invoice payment terms?",
+      "expected": { "documentId": "credit-terms.md", "line": 2 }
+    },
+    {
+      "id": "std_offtopic_abstain",
+      "companyProfile": "standard",
+      "query": "How do employees book hotel reimbursements for annual company retreats?",
+      "expected": "abstain"
+    },
+    {
+      "id": "ent_discount_new_customer",
+      "companyProfile": "enterprise",
+      "query": "Can I give a 15% welcome discount to a new customer?",
+      "expected": { "documentId": "discounts.md", "line": 2 }
+    },
+    {
+      "id": "ent_discount_cap",
+      "companyProfile": "enterprise",
+      "query": "What is the maximum automated discount percentage a sales rep can grant?",
+      "expected": { "documentId": "discounts.md", "line": 1 }
+    },
+    {
+      "id": "ent_returns_opened",
+      "companyProfile": "enterprise",
+      "query": "Can an opened sack or container be returned?",
+      "expected": { "documentId": "returns.md", "line": 2 }
+    },
+    {
+      "id": "ent_returns_window",
+      "companyProfile": "enterprise",
+      "query": "How long is the return window with an RMA number for unopened cartons?",
+      "expected": { "documentId": "returns.md", "line": 1 }
+    },
+    {
+      "id": "ent_credit_net15",
+      "companyProfile": "enterprise",
+      "query": "What happens if an enterprise invoice goes unpaid past Net-15?",
+      "expected": { "documentId": "credit-terms.md", "line": 2 }
+    },
+    {
+      "id": "ent_offtopic_abstain",
+      "companyProfile": "enterprise",
+      "query": "What is the office Wi-Fi guest password policy for visiting auditors?",
+      "expected": "abstain"
+    }
+  ]
+}

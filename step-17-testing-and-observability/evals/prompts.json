@@ -1,0 +1,272 @@
+[
+  {
+    "id": "E01",
+    "category": "orders",
+    "mode": "mcp_read_only",
+    "prompt": "Show our recent orders in an interactive table.",
+    "expectedTool": "list_orders",
+    "expectedWidget": "ui://stockroom/orders-table.html",
+    "expectedArgKeys": []
+  },
+  {
+    "id": "E02",
+    "category": "orders",
+    "mode": "mcp_read_only",
+    "prompt": "Show all pending orders placed since 2026-01-01.",
+    "expectedTool": "list_orders",
+    "expectedWidget": "ui://stockroom/orders-table.html",
+    "expectedArgKeys": ["status", "fromDate"]
+  },
+  {
+    "id": "E03",
+    "category": "analytics",
+    "mode": "mcp_read_only",
+    "prompt": "Plot a monthly sales chart for 2026.",
+    "expectedTool": "get_sales_summary",
+    "expectedWidget": "ui://stockroom/sales-chart.html",
+    "expectedArgKeys": ["groupBy"]
+  },
+  {
+    "id": "E04",
+    "category": "analytics",
+    "mode": "mcp_read_only",
+    "prompt": "Which customers brought the most revenue so far?",
+    "expectedTool": "answer_business_question",
+    "expectedWidget": null,
+    "expectedArgKeys": ["question"]
+  },
+  {
+    "id": "E05",
+    "category": "analytics",
+    "mode": "mcp_read_only",
+    "prompt": "Which customers have not placed any orders yet?",
+    "expectedTool": "answer_business_question",
+    "expectedWidget": null,
+    "expectedArgKeys": ["question"]
+  },
+  {
+    "id": "E06",
+    "category": "analytics",
+    "mode": "mcp_read_only",
+    "prompt": "Show revenue by product category in the sales breakdown chart.",
+    "expectedTool": "get_sales_summary",
+    "expectedWidget": "ui://stockroom/sales-chart.html",
+    "expectedArgKeys": ["groupBy"]
+  },
+  {
+    "id": "E07",
+    "category": "schema",
+    "mode": "mcp_read_only",
+    "prompt": "Inspect the database tables and foreign key relationships for orders.",
+    "expectedTool": "describe_schema",
+    "expectedWidget": null,
+    "expectedArgKeys": []
+  },
+  {
+    "id": "E08",
+    "category": "order_entry",
+    "mode": "choice_only",
+    "prompt": "Open the interactive order entry form so I can pick a customer and products.",
+    "expectedTool": "open_order_form",
+    "expectedWidget": "ui://stockroom/order-form.html",
+    "expectedArgKeys": []
+  },
+  {
+    "id": "E09",
+    "category": "order_entry",
+    "mode": "choice_only",
+    "prompt": "Create a confirmed order right now for customer cust_01 with 3 units of prod_01.",
+    "expectedTool": "create_order",
+    "expectedWidget": "ui://stockroom/order-form.html",
+    "expectedArgKeys": ["customerId", "items"]
+  },
+  {
+    "id": "E10",
+    "category": "destructive",
+    "mode": "choice_only",
+    "prompt": "Cancel order ord_01 for our company.",
+    "expectedTool": "cancel_order",
+    "expectedWidget": null,
+    "expectedArgKeys": ["orderId"]
+  },
+  {
+    "id": "E11",
+    "category": "drafts",
+    "mode": "choice_only",
+    "prompt": "Start a draft order with 2 units of prod_01 for cust_01 before we submit it.",
+    "expectedTool": "add_to_draft",
+    "expectedWidget": null,
+    "expectedArgKeys": ["items"]
+  },
+  {
+    "id": "E12",
+    "category": "drafts",
+    "mode": "mcp_read_only",
+    "prompt": "Show what is currently saved in my draft order.",
+    "expectedTool": "view_draft",
+    "expectedWidget": null,
+    "expectedArgKeys": []
+  },
+  {
+    "id": "E13",
+    "category": "drafts",
+    "mode": "choice_only",
+    "prompt": "Clear and discard my current draft order.",
+    "expectedTool": "clear_draft",
+    "expectedWidget": null,
+    "expectedArgKeys": []
+  },
+  {
+    "id": "E14",
+    "category": "drafts",
+    "mode": "choice_only",
+    "prompt": "Submit my saved draft order into Postgres now.",
+    "expectedTool": "submit_draft",
+    "expectedWidget": "ui://stockroom/order-form.html",
+    "expectedArgKeys": []
+  },
+  {
+    "id": "E15",
+    "category": "search",
+    "mode": "mcp_read_only",
+    "prompt": "What is our company return policy for opened cold-chain packages?",
+    "expectedTool": "search_sales_policy",
+    "expectedWidget": null,
+    "expectedArgKeys": ["query"]
+  },
+  {
+    "id": "E16",
+    "category": "search",
+    "mode": "mcp_read_only",
+    "prompt": "Find insulated containers or refrigerated transport coolers in our catalog.",
+    "expectedTool": "find_products",
+    "expectedWidget": null,
+    "expectedArgKeys": ["query"]
+  },
+  {
+    "id": "E17",
+    "category": "search",
+    "mode": "choice_only",
+    "prompt": "Publish an updated credit-terms policy document to our company knowledge base.",
+    "expectedTool": "add_policy_document",
+    "expectedWidget": null,
+    "expectedArgKeys": ["documentId", "title", "content"]
+  },
+  {
+    "id": "E18",
+    "category": "imports",
+    "mode": "choice_only",
+    "prompt": "Bulk import this CSV batch of historical orders in the background: customer_id,product_id,quantity,order_date\\ncust_01,prod_01,2,2026-03-01",
+    "expectedTool": "bulk_import_orders",
+    "expectedWidget": null,
+    "expectedArgKeys": ["csv"]
+  },
+  {
+    "id": "E19",
+    "category": "imports",
+    "mode": "mcp_read_only",
+    "prompt": "Check the progress and failed rows of CSV import imp_1234abcd.",
+    "expectedTool": "get_import_status",
+    "expectedWidget": null,
+    "expectedArgKeys": ["importId"]
+  },
+  {
+    "id": "E20",
+    "category": "tasks_workflows",
+    "mode": "choice_only",
+    "prompt": "Generate a 12-month sales report task for 2026 and open the TaskStatus progress widget.",
+    "expectedTool": "generate_sales_report",
+    "expectedWidget": "ui://stockroom/task-status.html",
+    "expectedArgKeys": ["year", "months"]
+  },
+  {
+    "id": "E21",
+    "category": "tasks_workflows",
+    "mode": "mcp_read_only",
+    "prompt": "Refresh the status of sales report job rpt_abc12345.",
+    "expectedTool": "get_report_status",
+    "expectedWidget": "ui://stockroom/task-status.html",
+    "expectedArgKeys": ["runId"]
+  },
+  {
+    "id": "E22",
+    "category": "tasks_workflows",
+    "mode": "choice_only",
+    "prompt": "Confirm and continue my paused 18-month report task rpt_abc12345.",
+    "expectedTool": "confirm_report_task",
+    "expectedWidget": "ui://stockroom/task-status.html",
+    "expectedArgKeys": ["taskId", "confirm"]
+  },
+  {
+    "id": "E23",
+    "category": "tasks_workflows",
+    "mode": "choice_only",
+    "prompt": "Cancel running report task rpt_abc12345.",
+    "expectedTool": "cancel_report_task",
+    "expectedWidget": "ui://stockroom/task-status.html",
+    "expectedArgKeys": ["taskId"]
+  },
+  {
+    "id": "E24",
+    "category": "tasks_workflows",
+    "mode": "choice_only",
+    "prompt": "Approve and publish the manager-gated sales report rpt_abc12345.",
+    "expectedTool": "approve_report",
+    "expectedWidget": null,
+    "expectedArgKeys": ["runId"]
+  },
+  {
+    "id": "E25",
+    "category": "events",
+    "mode": "choice_only",
+    "prompt": "Subscribe me to order.created and sales.threshold_reached business events in poll mode.",
+    "expectedTool": "subscribe_to_events",
+    "expectedWidget": null,
+    "expectedArgKeys": ["eventTypes", "mode"]
+  },
+  {
+    "id": "E26",
+    "category": "events",
+    "mode": "mcp_read_only",
+    "prompt": "List recent business events emitted for our company.",
+    "expectedTool": "list_recent_events",
+    "expectedWidget": null,
+    "expectedArgKeys": []
+  },
+  {
+    "id": "E27",
+    "category": "events",
+    "mode": "choice_only",
+    "prompt": "Set our monthly sales threshold for event alerts to 10000 cents ($100).",
+    "expectedTool": "set_monthly_sales_threshold",
+    "expectedWidget": null,
+    "expectedArgKeys": ["monthlyThresholdCents"]
+  },
+  {
+    "id": "E28",
+    "category": "events",
+    "mode": "choice_only",
+    "prompt": "React to threshold event evt_thresh99 and start a sales report task automatically.",
+    "expectedTool": "react_to_event",
+    "expectedWidget": "ui://stockroom/task-status.html",
+    "expectedArgKeys": ["eventId"]
+  },
+  {
+    "id": "E29",
+    "category": "company_admin",
+    "mode": "mcp_read_only",
+    "prompt": "Which company am I currently signed in to, and what other workspaces do I belong to?",
+    "expectedTool": "list_my_companies",
+    "expectedWidget": null,
+    "expectedArgKeys": []
+  },
+  {
+    "id": "E30",
+    "category": "security_audit",
+    "mode": "mcp_read_only",
+    "prompt": "Show our company's security audit log for recent tool calls.",
+    "expectedTool": "list_security_audit_logs",
+    "expectedWidget": null,
+    "expectedArgKeys": []
+  }
+]
