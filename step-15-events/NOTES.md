@@ -28,16 +28,26 @@
 ## Verification
 
 - Built widget bundles (`tsx widgets/build-widgets.ts`).
-- Applied local and remote D1 auth migrations (`0001_better_auth.sql`, `0002_tenants.sql`) on `learn-mcp-step-15-auth`.
-- Added Neon migration `db/migrations/014_events_outbox.sql` (`public.event_outbox` under forced RLS) for the `step-15` Neon branch (`npm run db:migrate:all` applies it against Neon before live testing).
+- Applied local and remote D1 auth migrations (`0001_better_auth.sql`, `0002_tenants.sql`) on `learn-mcp-step-15-auth`, and applied Neon migration `db/migrations/014_events_outbox.sql` on the `step-15` Neon branch (`org_4d9450373e27` seeded with 12 orders, 8 active products, and 14 policy passages).
 - Ran `wrangler types` and `tsc --noEmit` — zero TypeScript errors.
-- Ran `vitest run` (`test/events.test.ts` and `test/tasks.test.ts`) in Cloudflare Workers runtime via `@cloudflare/vitest-plugin` — covering SQL `org_id` audit, `capabilities.events`, webhook SSRF + redirect blocking, atomic outbox + rollback, duplicate Queue message deduplication, monthly `lastThresholdSent` guard, cross-company isolation, and `react_to_event` -> Workflow Task launch.
-- Verified live `GET /health` (`eventsExtension: true`, `eventsQueueBound: true`), `GET /.well-known/oauth-authorization-server`, and `POST /mcp` (`401`).
+- Ran `vitest run` (`test/events.test.ts` and `test/tasks.test.ts`) in Cloudflare Workers runtime via `@cloudflare/vitest-plugin` (11/11 tests passed) — covering SQL `org_id` audit, `capabilities.events`, webhook SSRF + redirect blocking, atomic outbox + rollback, duplicate Queue message deduplication, monthly `lastThresholdSent` guard, cross-company isolation, and `react_to_event` -> Workflow Task launch.
+- Verified live `GET /health` (`eventsExtension: true`, `eventsQueueBound: true`, `hyperdriveSharedBound: true`, `hyperdriveEnterpriseBound: true`), `GET /.well-known/oauth-authorization-server`, and `POST /mcp` (`401`).
+- Verified live end-to-end in **ChatGPT** (`companya@email.com`) and **Claude** (`Sonnet 5.5`):
+  - `open_order_form` + `create_order` created `ord_bcab2ea6` (`$96.00` in ChatGPT) and `ord_ce519fce` (`$185.00` in Claude), atomically writing `order.created` (`evt_c2aad0d0177146`, `evt_71f5a374e1994e`) to the outbox and transitioning through `EVENTS_QUEUE` (`queued` -> `delivered`).
+  - `list_recent_events` returned both delivered `order.created` events across both clients (note: `sales.threshold_reached` did not fire in those runs because the company's `monthlyTargetCents` remained at the default `$15,000.00` threshold rather than being lowered via `set_monthly_sales_threshold`).
 
 ## Screenshots
 
-- Claude: `claude.png` (add screenshot after testing)
-- ChatGPT: `chatgpt.png` (add screenshot after testing)
+- Claude:
+  - `claude.png`: `open_order_form` catalog + `create_order` confirmation (`ord_ce519fce`, `$185.00`).
+  - `claude-2.png`: `list_recent_events` showing `evt_71f5a374e1994e` (`order.created`, `delivered`) and `evt_c2aad0d0177146`.
+  - `claude-3.png`: Claude custom connector overview (`https://learn-mcp-step-15.otc-usman.workers.dev/mcp`, 32 tools connected).
+- ChatGPT:
+  - `chatgpt.png`: `open_order_form` + `create_order` receipt (`ord_bcab2ea6`, `$96.00`).
+  - `chatgpt-2.png`: Emitted `order.created` event ID (`evt_c2aad0d0177146`) and `list_recent_events` verification (`queued`, 2 poll subscriptions).
+  - `chatgpt-3.png`: `list_recent_events` showing both `evt_71f5a374e1994e` and `evt_c2aad0d0177146` with `Delivered` status.
+  - `chatgpt-4.png` / `chatgpt-5.png`: Threshold status check before `set_monthly_sales_threshold`.
+  - `chatgpt-6.png`: ChatGPT plugin details (`step-15`, `companya@email.com`, `https://learn-mcp-step-15.otc-usman.workers.dev/mcp`).
 
 ## Reflection
 
