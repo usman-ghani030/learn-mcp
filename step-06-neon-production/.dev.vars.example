@@ -1,0 +1,8 @@
+BETTER_AUTH_SECRET=replace-with-a-random-32-byte-secret
+BETTER_AUTH_URL=http://localhost:8787
+# Migration owner connection string (Neon owner role on dev branch):
+DATABASE_URL=postgresql://USER:PASSWORD@HOST/neondb?sslmode=require
+# Least-privilege connector role password set via `npm run db:connector-role`:
+CONNECTOR_ROLE_PASSWORD=replace-with-strong-connector-password
+# Used by `npm run dev` when HYPERDRIVE binding is enabled (keep out of wrangler.jsonc):
+CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE=postgresql://mcp_connector:PASSWORD@HOST/neondb?sslmode=require

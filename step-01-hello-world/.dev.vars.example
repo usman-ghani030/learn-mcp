@@ -1,0 +1,2 @@
+# Step 01 has no secrets or environment variables yet.
+# From Step 04 onward, copy this file to `.dev.vars` for local development.

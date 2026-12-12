@@ -1,0 +1,19 @@
+BETTER_AUTH_SECRET=replace-with-a-random-32-byte-secret
+BETTER_AUTH_URL=http://localhost:8787
+# Shared Neon database owner connection string (for migrations/seeding):
+DATABASE_URL=postgresql://USER:PASSWORD@HOST/neondb?sslmode=require
+# Optional dedicated enterprise Neon database owner connection string:
+ENTERPRISE_DATABASE_URL=
+# Least-privilege connector role password:
+CONNECTOR_ROLE_PASSWORD=replace-with-strong-connector-password
+# Dedicated Workers AI token for local CLI `npm run embed` and `npm run eval:retrieval`
+# (intentionally NOT named CLOUDFLARE_API_TOKEN so Wrangler deploy credentials stay separate):
+WORKERS_AI_API_TOKEN=
+CLOUDFLARE_ACCOUNT_ID=
+# Optional override: set "test" for offline deterministic embeddings or leave empty for @cf/baai/bge-m3:
+EMBEDDING_MODE=
+# Cosine similarity threshold (tune with `npm run eval:retrieval`):
+POLICY_SIMILARITY_THRESHOLD=0.55
+# Local Hyperdrive overrides for `npm run dev` (keep out of wrangler.jsonc):
+CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE_SHARED=postgresql://mcp_connector:PASSWORD@HOST/neondb?sslmode=require
+CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE_ENTERPRISE=

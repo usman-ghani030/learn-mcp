@@ -1,0 +1,45 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "learn-mcp-step-10",
+	"main": "src/index.ts",
+	"compatibility_date": "2026-12-10",
+	"observability": {
+		"enabled": true
+	},
+	"alias": {
+		"zod/v4": "zod"
+	},
+	"ai": {
+		"binding": "AI"
+	},
+	"vars": {
+		"BETTER_AUTH_URL": "https://learn-mcp-step-10.otc-usman.workers.dev",
+		"POLICY_SIMILARITY_THRESHOLD": "0.55"
+	},
+	"d1_databases": [
+		{
+			"binding": "AUTH_DB",
+			"database_name": "learn-mcp-step-10-auth",
+			"database_id": "ea405e43-7ff9-4f3d-8773-8b5081b05a3e",
+			"migrations_dir": "migrations"
+		}
+	],
+	"kv_namespaces": [
+		{
+			"binding": "TENANT_SETTINGS",
+			"id": "6a08c8b4db2e4fc782338f8ef41f759a"
+		}
+	],
+	"hyperdrive": [
+		{
+			"binding": "HYPERDRIVE",
+			"id": "5300db19d2a9456aa80b831839351368"
+		}
+	]
+	// After creating Hyperdrive configs with `--caching-disabled=true` for Step 10,
+	// uncomment and set IDs:
+	// ,"hyperdrive": [
+	//   { "binding": "HYPERDRIVE_SHARED", "id": "<SHARED_HYPERDRIVE_ID>" },
+	//   { "binding": "HYPERDRIVE_ENTERPRISE", "id": "<ENTERPRISE_HYPERDRIVE_ID>" }
+	// ]
+}

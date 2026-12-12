@@ -1,0 +1,100 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "learn-mcp-step-15",
+	"main": "src/index.ts",
+	"compatibility_date": "2026-12-11",
+	"observability": {
+		"enabled": true
+	},
+	"alias": {
+		"zod/v4": "zod"
+	},
+	"ai": {
+		"binding": "AI"
+	},
+	"vars": {
+		"BETTER_AUTH_URL": "https://learn-mcp-step-15.otc-usman.workers.dev",
+		"POLICY_SIMILARITY_THRESHOLD": "0.55"
+	},
+	"d1_databases": [
+		{
+			"binding": "AUTH_DB",
+			"database_name": "learn-mcp-step-15-auth",
+			"database_id": "c3450e09-b7b2-4fe1-b941-11ab9514ae45",
+			"migrations_dir": "migrations"
+		}
+	],
+	"kv_namespaces": [
+		{
+			"binding": "TENANT_SETTINGS",
+			"id": "324d5f27790c4f54ab648f8f8159db9b"
+		}
+	],
+	"durable_objects": {
+		"bindings": [
+			{
+				"name": "USER_STATE",
+				"class_name": "UserState"
+			}
+		]
+	},
+	"migrations": [
+		{
+			"tag": "v1",
+			"new_sqlite_classes": [
+				"UserState"
+			]
+		}
+	],
+	"queues": {
+		"producers": [
+			{
+				"binding": "ORDER_IMPORTS_QUEUE",
+				"queue": "learn-mcp-step-15-order-imports"
+			},
+			{
+				"binding": "EVENTS_QUEUE",
+				"queue": "learn-mcp-step-15-events"
+			}
+		],
+		"consumers": [
+			{
+				"queue": "learn-mcp-step-15-order-imports",
+				"max_batch_size": 10,
+				"max_batch_timeout": 5,
+				"max_retries": 3,
+				"dead_letter_queue": "learn-mcp-step-15-order-imports-dlq",
+				"retry_delay": 10
+			},
+			{
+				"queue": "learn-mcp-step-15-order-imports-dlq",
+				"max_batch_size": 10,
+				"max_batch_timeout": 5
+			},
+			{
+				"queue": "learn-mcp-step-15-events",
+				"max_batch_size": 10,
+				"max_batch_timeout": 5,
+				"max_retries": 3,
+				"dead_letter_queue": "learn-mcp-step-15-events-dlq",
+				"retry_delay": 10
+			},
+			{
+				"queue": "learn-mcp-step-15-events-dlq",
+				"max_batch_size": 10,
+				"max_batch_timeout": 5
+			}
+		]
+	},
+	"workflows": [
+		{
+			"name": "generate-sales-report-step-15",
+			"binding": "SALES_REPORT_WORKFLOW",
+			"class_name": "GenerateSalesReportWorkflow"
+		}
+	],
+  "hyperdrive": [
+    { "binding": "HYPERDRIVE_SHARED", "id": "0e005b8bb2a6438dba21f86979c2d9f8" },
+    { "binding": "HYPERDRIVE_ENTERPRISE", "id": "a96daae3d4194ead902e3fc09be6cb02" }
+  ]
+}

@@ -1,0 +1,2 @@
+# Step 02 has no secrets or environment variables yet (only the NOTES KV binding in wrangler.jsonc).
+# From Step 04 onward, copy this file to `.dev.vars` for local development.

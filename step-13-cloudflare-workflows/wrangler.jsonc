@@ -1,0 +1,91 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "learn-mcp-step-13",
+	"main": "src/index.ts",
+	"compatibility_date": "2026-12-11",
+	"observability": {
+		"enabled": true
+	},
+	"alias": {
+		"zod/v4": "zod"
+	},
+	"ai": {
+		"binding": "AI"
+	},
+	"vars": {
+		"BETTER_AUTH_URL": "https://learn-mcp-step-13.otc-usman.workers.dev",
+		"POLICY_SIMILARITY_THRESHOLD": "0.55"
+	},
+	"d1_databases": [
+		{
+			"binding": "AUTH_DB",
+			"database_name": "learn-mcp-step-13-auth",
+			"database_id": "996c3980-69a4-4b73-8137-7d44fe6d71e4",
+			"migrations_dir": "migrations"
+		}
+	],
+	"kv_namespaces": [
+		{
+			"binding": "TENANT_SETTINGS",
+			"id": "f80f4f5c9e9040ebae9bbd63bc606e51"
+		}
+	],
+	"durable_objects": {
+		"bindings": [
+			{
+				"name": "USER_STATE",
+				"class_name": "UserState"
+			}
+		]
+	},
+	"migrations": [
+		{
+			"tag": "v1",
+			"new_sqlite_classes": [
+				"UserState"
+			]
+		}
+	],
+	"queues": {
+		"producers": [
+			{
+				"binding": "ORDER_IMPORTS_QUEUE",
+				"queue": "learn-mcp-step-13-order-imports"
+			}
+		],
+		"consumers": [
+			{
+				"queue": "learn-mcp-step-13-order-imports",
+				"max_batch_size": 10,
+				"max_batch_timeout": 5,
+				"max_retries": 3,
+				"dead_letter_queue": "learn-mcp-step-13-order-imports-dlq",
+				"retry_delay": 10
+			},
+			{
+				"queue": "learn-mcp-step-13-order-imports-dlq",
+				"max_batch_size": 10,
+				"max_batch_timeout": 5
+			}
+		]
+	},
+	"workflows": [
+		{
+			"name": "generate-sales-report-step-13",
+			"binding": "SALES_REPORT_WORKFLOW",
+			"class_name": "GenerateSalesReportWorkflow"
+		}
+	],
+	"hyperdrive": [
+		{
+			"binding": "HYPERDRIVE",
+			"id": "179430d95479499785ae8e662f828010"
+		}
+	]
+	// After creating Hyperdrive configs with `--caching-disabled=true` for Step 13,
+	// uncomment and set IDs:
+	// ,"hyperdrive": [
+	//   { "binding": "HYPERDRIVE_SHARED", "id": "<SHARED_HYPERDRIVE_ID>" },
+	//   { "binding": "HYPERDRIVE_ENTERPRISE", "id": "<ENTERPRISE_HYPERDRIVE_ID>" }
+	// ]
+}

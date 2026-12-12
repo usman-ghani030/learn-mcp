@@ -1,0 +1,43 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "learn-mcp-step-08",
+	"main": "src/index.ts",
+	"compatibility_date": "2026-12-10",
+	"observability": {
+		"enabled": true
+	},
+	"alias": {
+		"zod/v4": "zod"
+	},
+	"ai": {
+		"binding": "AI"
+	},
+	"vars": {
+		"BETTER_AUTH_URL": "https://learn-mcp-step-08.otc-usman.workers.dev",
+		"POLICY_SIMILARITY_THRESHOLD": "0.55"
+	},
+	"d1_databases": [
+		{
+			"binding": "AUTH_DB",
+			"database_name": "learn-mcp-step-08-auth",
+			"database_id": "1e9152b3-aa7e-40d3-aa1f-af7187e97665",
+			"migrations_dir": "migrations"
+		}
+	],
+	"kv_namespaces": [
+		{
+			"binding": "TENANT_SETTINGS",
+			"id": "0274ceefaad4438caeac0bfd72697eb1"
+		}
+	],
+	"hyperdrive": [
+		{
+			"binding": "HYPERDRIVE_SHARED",
+			"id": "a18e03dee78743738b073f220945187b"
+		},
+		{
+			"binding": "HYPERDRIVE_ENTERPRISE",
+			"id": "5d0f14e250e34e389062deb1cee05ea7"
+		}
+	]
+}

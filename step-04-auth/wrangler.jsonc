@@ -1,0 +1,29 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "learn-mcp-step-04",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-09",
+  "observability": {
+    "enabled": true
+  },
+  "alias": {
+    "zod/v4": "zod"
+  },
+  "vars": {
+    "BETTER_AUTH_URL": "https://learn-mcp-step-04.otc-usman.workers.dev"
+  },
+  "kv_namespaces": [
+    {
+      "binding": "NOTES",
+      "id": "cf4e78e9b22f4e6599aac31cd0faa59d"
+    }
+  ],
+  "d1_databases": [
+    {
+      "binding": "AUTH_DB",
+      "database_name": "learn-mcp-step-04-auth",
+      "database_id": "ac765e0d-db94-4e0a-9727-9da9835d1fa6",
+      "migrations_dir": "migrations"
+    }
+  ]
+}

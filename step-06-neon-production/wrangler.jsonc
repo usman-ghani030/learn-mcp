@@ -1,0 +1,36 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "learn-mcp-step-06",
+	"main": "src/index.ts",
+	"compatibility_date": "2026-12-09",
+	"observability": {
+		"enabled": true
+	},
+	"alias": {
+		"zod/v4": "zod"
+	},
+	"vars": {
+		"BETTER_AUTH_URL": "https://learn-mcp-step-06.otc-usman.workers.dev"
+	},
+	"d1_databases": [
+		{
+			"binding": "AUTH_DB",
+			"database_name": "learn-mcp-step-06-auth",
+			"database_id": "4442a2e7-8c7f-4033-a204-f838f6ef46fb",
+			"migrations_dir": "migrations"
+		}
+	],
+	"hyperdrive": [
+		{
+			"binding": "HYPERDRIVE",
+			"id": "f7fb9068225d46c49ceb1d9668e15451"
+		}
+	]
+	// After creating your Hyperdrive config with `--caching-disabled=true`, uncomment and set the ID:
+	// ,"hyperdrive": [
+	//   {
+	//     "binding": "HYPERDRIVE",
+	//     "id": "<YOUR_HYPERDRIVE_CONFIG_ID>"
+	//   }
+	// ]
+}

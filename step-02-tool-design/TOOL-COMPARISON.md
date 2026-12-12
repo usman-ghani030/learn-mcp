@@ -1,0 +1,15 @@
+# Tool Design Comparison: Bad (`do_note`) vs. Good (`list_notes`, `get_note`, `create_note`, `delete_note`)
+
+In MCP, the model never reads your TypeScript code. It discovers, selects, and calls tools strictly from their **names, descriptions, schemas, and annotations**. Below is why the refactored Step 02 notes toolset outperforms the anti-pattern in [src/tools/bad-note-tool.example.ts](src/tools/bad-note-tool.example.ts).
+
+| Dimension | Bad Design (`do_note`) | Good Design (4 Dedicated Tools) | Why the Good Version Wins |
+| --- | --- | --- | --- |
+| **Tool granularity** | One overloaded tool (`action: "list" \| "get" \| "create" \| "delete"`) | Four dedicated tools: `list_notes`, `get_note`, `create_note`, `delete_note` | Separating reads from writes lets the host apply different permission policies and keeps each schema focused. |
+| **Tool names** | `do_note` | `list_notes`, `get_note`, `create_note`, `delete_note` | Clients like `claude.ai` search tools on demand using words from the user's request (`list`, `create`, `delete`, `note`). |
+| **Descriptions** | `"Manage notes."` | Explains what the tool does, what it returns, when to use it, and which sibling tool to use instead | Prevents wrong-tool calls and stops the model from guessing parameter formats. |
+| **Input schemas** | Loose `z.string()` and `z.record(z.string(), z.unknown())` with no `.describe()` | Tight Zod 4 schemas: `NoteCategorySchema` enum, `NoteIdSchema` regex, trimmed lengths (`1..100`, `1..4000`), `.default(...)`, and `.describe()` on every field | Catches malformed calls at the schema boundary before business logic runs, and teaches the model exact field constraints. |
+| **Annotations** | None (host assumes worst case for every action) | `readOnlyHint: true` on `list_notes`/`get_note`; `destructiveHint: true` on `delete_note`; `readOnlyHint: false` on `create_note` | Hosts can auto-approve safe read calls while prompting the user to confirm destructive deletes. |
+| **Context budget** | `list` dumps every note's full payload at once | `list_notes` returns paginated summaries (`limit` + `cursor`) using KV metadata; `get_note` fetches one full body | Keeps long conversations fast and prevents context overflow as notes grow. |
+| **Output shape** | Plain `"ok"` or raw stringified array | `outputSchema` + `structuredContent` alongside a concise human-readable text summary | Models and future MCP Apps widgets get typed fields while text-only clients still get a clear summary. |
+| **Error handling** | Throws `Error("ERR_404")` or `"bad action"` | Returns `{ isError: true, content: [...] }` telling the model what went wrong and to call `list_notes` next | Turns dead-end failures into recoverable next steps instead of confusing the model. |
+| **State & security** | Module-level `Map` (lost across Worker copies) and unlabeled output | Shared Cloudflare Workers KV (`NOTES` binding) and explicit `untrusted_user_note` framing | Survives across all Worker isolates and reduces prompt-injection risk from user-authored note bodies. |
